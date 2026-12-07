@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aide – your personal assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">Aide</div>
+    <button class="btn-new" id="newChat">New chat</button>
+    <nav class="chat-list" id="chatList" aria-label="Chats"></nav>
+    <div class="status" id="status"><span class="dot"></span><span id="statusText">Checking Ollama…</span></div>
+  </aside>
+
+  <main class="chat">
+    <header class="chat-head">
+      <button class="icon-btn only-mobile" id="menuBtn" aria-label="Open chats">Chats</button>
+      <div class="head-spacer"></div>
+      <label class="model-pick">Model
+        <select id="modelSelect"></select>
+      </label>
+      <button class="icon-btn only-mobile" id="panelBtn" aria-label="Open tasks and notes">Tasks</button>
+    </header>
+
+    <section class="messages" id="messages" aria-live="polite"></section>
+
+    <form class="composer" id="composer">
+      <textarea id="input" rows="1" placeholder="Ask anything, or type /task or /note to save something" aria-label="Message"></textarea>
+      <button type="button" class="mic" id="micBtn" aria-label="Speak your message" title="Speak">Mic</button>
+      <button type="submit" class="send" id="sendBtn">Send</button>
+    </form>
+  </main>
+
+  <aside class="panel" id="panel">
+    <div class="tabs" role="tablist">
+      <button role="tab" class="tab active" data-tab="tasks">Tasks</button>
+      <button role="tab" class="tab" data-tab="notes">Notes</button>
+    </div>
+
+    <div class="tab-body" id="tab-tasks">
+      <form class="add-row" id="taskForm">
+        <input id="taskText" placeholder="Add a task" aria-label="Task">
+        <input id="taskDue" type="date" aria-label="Due date">
+        <button class="btn-small">Add task</button>
+      </form>
+      <ul class="items" id="taskList"></ul>
+    </div>
+
+    <div class="tab-body hidden" id="tab-notes">
+      <form class="add-row" id="noteForm">
+        <input id="noteText" placeholder="Save a note" aria-label="Note">
+        <button class="btn-small">Add note</button>
+      </form>
+      <ul class="items" id="noteList"></ul>
+    </div>
+  </aside>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
